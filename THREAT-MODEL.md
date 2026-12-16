@@ -57,7 +57,3 @@ Deploy do Pages só via workflow a partir da `main` protegida (status checks obr
 Testes automatizados (regras duras, sinais, roteiros, validadores, store adversarial, relatório com fontes), fuzzing de 2000 iterações com seed fixo, console silencioso verificado headless sobre o build, CI completo a cada push. Matriz por camada em `docs/MATRIZ-TESTES.md`; ver também `docs/TESTE-ADVERSARIO.md` e `docs/architecture.md`.
 
 - **Canary token (A49) plantado em 16/12/2026:** https://meejrcj8qiuf8sb2tc1060tmk.canarytokens.com/ — tripwire de detecção (web bug, memo conforme o repositório); se alguém acessar, o alerta chega ao e-mail do mantenedor. Nunca acessada por nós; a trava `canary-trava` confere a presença aqui e no README sem acessar a URL.
-
-## Canário A49
-
-Canary token (web bug) A49 plantado em 16/12/2026 — tripwire de detecção: https://canarytokens.com/feedback/832sdboxw5tujo2j2w0x5tv5j/submit.aspx (URL nunca acessada pela manutenção; o workflow `canary-trava.yml` confere a presença nos dois arquivos e falha se ela sumir em silêncio).

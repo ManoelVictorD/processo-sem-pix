@@ -45,7 +45,3 @@ CSP via meta, frame-buster, escape de toda entrada do usuário, sanitização es
 ## Licença
 
 MIT — ver [`LICENSE`](LICENSE).
-
-## Canário A49
-
-Canary token (web bug) A49 plantado em 16/12/2026 — tripwire de detecção: https://canarytokens.com/feedback/832sdboxw5tujo2j2w0x5tv5j/submit.aspx (URL nunca acessada pela manutenção; o workflow `canary-trava.yml` confere a presença nos dois arquivos e falha se ela sumir em silêncio).

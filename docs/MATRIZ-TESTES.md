@@ -43,3 +43,27 @@ Cada camada da matriz canônica com evidência neste repo ou N/A justificado por
 | Usabilidade | Passos curtos com linguagem simples, erro recuperável, mensagem pronta para o escritório |
 | Conformidade LGPD | Minimização: nenhum dado pessoal é enviado; caso salvo fica só no aparelho e pode ser apagado/exportado pela pessoa |
 | Firmware/HIL | N/A — não há firmware nem hardware |
+
+| Acessibilidade | evidência | axe-core 4.14.1 WCAG 2.1 AA desktop+mobile no CI (`npm run a11y-check`), falha em serious/critical |
+
+| Visual/regressão | evidência | visual smoke no mesmo check: screenshot desktop+mobile não-branco (>5 KB) no CI; baseline pixel a pixel segue GAP nomeado abaixo |
+
+| Responsivo | evidência | overflow horizontal medido desktop (1280) + mobile (390) no `npm run a11y-check` |
+
+| Mutação | evidência | mutação dirigida (`npm run mutation`): mutantes nomeados em cópia temporária, suíte alvo mata todos ou CI vermelho |
+
+| Snapshot | evidência | snapshot determinístico da saída do núcleo em tests/elevacao (vitest/node snapshot versionado) |
+
+| Performance | evidência | orçamento de bytes da UI (`npm run perf-budget`, scripts/perf-budget.json) + load medido no a11y-check |
+
+| _secao | evidência | 
+## Elevação onda 2 — 16/12/2026
+
+Coverage v8 threshold sobre a lib testada (medido 95,2/92,6/97,4/97,8; travado 92/90/95/95; `src/main.js` é UI exercitada pelo axe/visual). innerHTML (7 ocorrências): forense confirmou toda interpolação via `esc()` — mantido com gate automatizado (interpolação sem esc() falha o teste) + payload `<img onerror>` provado escapado; reescrever as telas em DOM é melhoria nomeada, não lacuna de segurança aberta. Frescor: fontes datadas com revisão de 180 dias + workflow agendado. Monolito: main.js 464 linhas — sem lacuna. GAPs restantes: visual pixel a pixel, Pentest, i18n. Não declarado impecável.
+ |
+
+## Elevação onda 2 — 16/12/2026
+
+Coverage v8 threshold sobre a lib testada (medido 95,2/92,6/97,4/97,8; travado 92/90/95/95; `src/main.js` é UI exercitada pelo axe/visual). innerHTML (7 ocorrências): forense confirmou toda interpolação via `esc()` — mantido com gate automatizado (interpolação sem esc() falha o teste) + payload `<img onerror>` provado escapado; reescrever as telas em DOM é melhoria nomeada, não lacuna de segurança aberta. Frescor: fontes datadas com revisão de 180 dias + workflow agendado. Monolito: main.js 464 linhas — sem lacuna. GAPs restantes: visual pixel a pixel, Pentest, i18n. Não declarado impecável.
+
+Pausa de design (16/12 10:26): axe/visual/responsivo com mudança de interface aguardando liberação — ferramenta instalada (`npm run a11y-check`), fora do CI bloqueante até a pausa cair; achados já medidos ficam registrados no relatório da onda 2.

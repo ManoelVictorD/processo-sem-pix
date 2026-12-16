@@ -48,10 +48,14 @@ jobs:
         run: npm run lint
 
       - name: Testes (Vitest)
-        run: npm test
+        run: npm run test:coverage
 
       - name: Build (Vite)
         run: npm run build
+      - name: Elevação — mutação dirigida
+        run: npm run mutation
+      - name: Elevação — orçamento de performance
+        run: npm run perf-budget
 
   fuzz:
     name: Fuzzing (A46)

@@ -40,7 +40,7 @@ Stack: Vite + JavaScript puro (sem framework), Vitest, PWA com service worker qu
 
 CSP via meta, frame-buster, escape de toda entrada do usuário, sanitização estrita de importação, Actions pinadas por SHA com `actions.lock`, Gitleaks/TruffleHog/CodeQL/Semgrep/Trivy/ZAP/Scorecard no CI, Dependabot com cooldown de 7 dias. Modelo de ameaças em [`THREAT-MODEL.md`](THREAT-MODEL.md); reporte em [`SECURITY.md`](SECURITY.md); resposta a incidentes em [`docs/INCIDENT-RESPONSE.md`](docs/INCIDENT-RESPONSE.md).
 
-> **Canário A49 (ressalva honesta):** o canary token (web bug) ainda **não** foi plantado neste repositório. A geração pela rota web do canarytokens foi tentada uma vez em 16/12/2026 e ficou bloqueada aguardando aprovação do cartão de envio; nenhuma URL foi inventada. O workflow `canary-trava.yml` reprova de propósito até a URL https do canário constar aqui e no `THREAT-MODEL.md` — quando o cartão for aprovado, o token é gerado, a URL é plantada nos dois arquivos (nunca acessada por nós) e a trava passa a proteger contra a remoção silenciosa.
+- **Canary token (A49) plantado em 16/12/2026:** https://meejrcj8qiuf8sb2tc1060tmk.canarytokens.com/ — tripwire de detecção (web bug, memo conforme o repositório); se alguém acessar, o alerta chega ao e-mail do mantenedor. Nunca acessada por nós; a trava `canary-trava` confere a presença aqui e no THREAT-MODEL sem acessar a URL.
 
 ## Licença
 

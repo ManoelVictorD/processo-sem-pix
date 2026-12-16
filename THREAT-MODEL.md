@@ -39,7 +39,7 @@ Gitleaks no histórico completo com `[extend] useDefault = true` e trava que rep
 Deploy do Pages só via workflow a partir da `main` protegida (status checks obrigatórios, force-push e deleção bloqueados), uptime horário conferindo HTTP 200 + bundle + CSP e abrindo issue em falha, ZAP baseline semanal contra o site ao vivo.
 
 ### 2.10 Canário A49
-Canary token (web bug) **não plantado** — ressalva registrada em 16/12/2026: a geração pela rota web do canarytokens foi tentada uma vez e ficou bloqueada aguardando aprovação do cartão de envio. Nenhuma URL foi inventada. O workflow `canary-trava.yml` falha de propósito enquanto a URL https do canário não constar no README e aqui (ele lê os arquivos, nunca acessa a URL). Quando o cartão for aprovado: gerar o web bug, plantar a URL nos dois arquivos sem acessá-la e empurrar o commit de correção.
+- **Canary token (A49) plantado em 16/12/2026:** https://meejrcj8qiuf8sb2tc1060tmk.canarytokens.com/ — tripwire de detecção (web bug); se alguém acessar, o alerta chega ao e-mail do mantenedor. Nunca acessada por nós; a trava `canary-trava` confere a presença aqui e no README sem acessar a URL.
 
 ## 3. Cobertura por catálogo (A57–A64)
 
@@ -55,3 +55,5 @@ Canary token (web bug) **não plantado** — ressalva registrada em 16/12/2026: 
 ## 4. Verificação
 
 Testes automatizados (regras duras, sinais, roteiros, validadores, store adversarial, relatório com fontes), fuzzing de 2000 iterações com seed fixo, console silencioso verificado headless sobre o build, CI completo a cada push. Matriz por camada em `docs/MATRIZ-TESTES.md`; ver também `docs/TESTE-ADVERSARIO.md` e `docs/architecture.md`.
+
+- **Canary token (A49) plantado em 16/12/2026:** https://meejrcj8qiuf8sb2tc1060tmk.canarytokens.com/ — tripwire de detecção (web bug, memo conforme o repositório); se alguém acessar, o alerta chega ao e-mail do mantenedor. Nunca acessada por nós; a trava `canary-trava` confere a presença aqui e no README sem acessar a URL.

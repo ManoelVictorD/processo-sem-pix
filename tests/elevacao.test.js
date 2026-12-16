@@ -36,6 +36,17 @@ describe("elevação onda 2", () => {
     const v = avaliar(respostasVazias());
     expect({ nivel: v.nivel, titulo: v.titulo }).toMatchSnapshot();
   });
+  it("pontos nunca ficam negativos (tranquilizadores têm piso zero)", () => {
+    const v = avaliar({
+      ...respostasVazias(),
+      canal: "whatsapp-conhecido",
+      ligouNumeroAntigo: "confirmou",
+      oab: "confere",
+      audienciaOficial: "sim",
+    });
+    expect(v.pontos).toBe(0);
+    expect(v.nivel).toBe("sem-sinais");
+  });
   it("performance: 1000 avaliações bem abaixo de 2s", () => {
     const t0 = performance.now();
     for (let i = 0; i < 1000; i++) avaliar(respostasVazias());

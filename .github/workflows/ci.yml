@@ -46,6 +46,8 @@ jobs:
 
       - name: Lint (node --check)
         run: npm run lint
+      - name: Typecheck (tsc checkJs, A107)
+        run: npm run typecheck
 
       - name: Testes (Vitest)
         run: npm run test:coverage
@@ -355,3 +357,7 @@ jobs:
         env:
           CHROMIUM_EXECUTABLE: /usr/bin/google-chrome
         run: node scripts/console-check.mjs http://127.0.0.1:4173/
+      - name: QA visual 3 viewports + axe + baseline + console zero + estados (A94-A96)
+        env:
+          CHROME_PATH: /usr/bin/google-chrome
+        run: node scripts/qa-visual.mjs

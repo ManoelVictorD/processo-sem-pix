@@ -142,3 +142,9 @@ section,article,.card,.cartao{border-radius:2px}
 button,.botao{border-radius:2px}
 header{border-bottom:4px solid #44403c}
 table{display:block;max-width:100%;overflow-x:auto}
+
+/* Estado carregando (A95) */
+.estado-carregando{display:flex;align-items:center;gap:.6rem;padding:1rem;margin:1rem 0;border:1px dashed currentColor;border-radius:10px}
+.estado-carregando::before{content:"";width:.8rem;height:.8rem;border-radius:50%;background:currentColor;opacity:.55;animation:estado-pulso 1.1s ease-in-out infinite}
+@keyframes estado-pulso{50%{opacity:.15}}
+@media (prefers-reduced-motion:reduce){.estado-carregando::before{animation:none}}

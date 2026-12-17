@@ -20,13 +20,17 @@
     "perf-budget": "node scripts/perf-budget.mjs",
     "mutation": "node scripts/mutation-check.mjs",
     "test:coverage": "vitest run --coverage",
-    "check-frescor": "node scripts/check-frescor.mjs"
+    "check-frescor": "node scripts/check-frescor.mjs",
+    "typecheck": "tsc -p tsconfig.typecheck.json",
+    "test:qa-visual": "node scripts/qa-visual.mjs"
   },
   "devDependencies": {
     "@vitest/coverage-v8": "5.1.2",
     "axe-core": "4.14.1",
     "jsdom": "^27.4.0",
     "playwright-core": "^1.55.0",
+    "pngjs": "7.0.0",
+    "typescript": "5.9.3",
     "vite": "^6.4.4",
     "vitest": "^5.1.2"
   }

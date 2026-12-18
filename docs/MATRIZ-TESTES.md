@@ -56,7 +56,7 @@ Cada camada da matriz canônica com evidência neste repo ou N/A justificado por
 
 | Performance | evidência | orçamento de bytes da UI (`npm run perf-budget`, scripts/perf-budget.json) + load medido no a11y-check |
 
-| _secao | evidência | 
+| _secao | evidência |
 ## Elevação onda 2 — 16/12/2026
 
 Coverage v8 threshold sobre a lib testada (medido 95,2/92,6/97,4/97,8; travado 92/90/95/95; `src/main.js` é UI exercitada pelo axe/visual). innerHTML (7 ocorrências): forense confirmou toda interpolação via `esc()` — mantido com gate automatizado (interpolação sem esc() falha o teste) + payload `<img onerror>` provado escapado; reescrever as telas em DOM é melhoria nomeada, não lacuna de segurança aberta. Frescor: fontes datadas com revisão de 180 dias + workflow agendado. Monolito: main.js 464 linhas — sem lacuna. GAPs restantes: visual pixel a pixel, Pentest, i18n. Não declarado impecável.

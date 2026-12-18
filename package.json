@@ -15,14 +15,16 @@
     "test:watch": "vitest",
     "fuzz": "node scripts/fuzz.mjs",
     "console-check": "node scripts/console-check.mjs",
-    "lint": "node --check src/main.js && node --check src/lib/regras.js && node --check src/lib/verificacao.js && node --check src/lib/validators.js && node --check src/lib/relatorio.js && node --check src/lib/store.js && node --check scripts/console-check.mjs && node --check scripts/fuzz.mjs && node --check scripts/zap-check.mjs && node --check scripts/serve.mjs",
+    "lint": "node scripts/lint-real.mjs",
     "a11y-check": "node scripts/a11y-check.mjs --dir dist",
     "perf-budget": "node scripts/perf-budget.mjs",
     "mutation": "node scripts/mutation-check.mjs",
     "test:coverage": "vitest run --coverage",
     "check-frescor": "node scripts/check-frescor.mjs",
     "typecheck": "tsc -p tsconfig.typecheck.json",
-    "test:qa-visual": "node scripts/qa-visual.mjs"
+    "test:qa-visual": "node scripts/qa-visual.mjs",
+    "teclado-check": "node scripts/teclado-check.mjs",
+    "format-check": "node scripts/format-check.mjs"
   },
   "devDependencies": {
     "@vitest/coverage-v8": "5.1.2",

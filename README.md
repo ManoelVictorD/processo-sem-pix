@@ -6,6 +6,10 @@ Verificação guiada em linguagem simples contra o **golpe do falso advogado** e
 
 > **A regra de ouro:** a Justiça e a Defensoria Pública não liberam dinheiro de processo com Pix de custas, taxa ou qualquer pagamento antecipado. Se pediram Pix para “liberar” o valor, pare: é o roteiro do golpe.
 
+## Captura de tela
+
+![Captura de tela da interface do projeto](tests/visual-baselines/desktop.png)
+
 ## Como usar
 
 1. **Verificar** — quatro passos curtos: como chegou (número novo × número conhecido, ligação, videochamada), o que pediram (Pix de custas, senha, biometria, código, instalar app…), os sinais percebidos (pressa, sigilo, voz igual, dados corretos do processo) e as conferências já feitas (ligar no número antigo, conferir a OAB, audiência só no canal oficial).

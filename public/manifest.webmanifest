@@ -1,1 +1,89 @@
-{"name": "Processo Sem Pix", "short_name": "Processo Sem Pix", "lang": "pt-BR", "description": "Verificação guiada contra o golpe do falso advogado e da falsa audiência: Justiça e Defensoria não liberam valor com Pix. Veredito, roteiro e evidências — tudo local, ferramenta educativa.", "start_url": "./", "scope": "./", "display": "standalone", "orientation": "portrait", "background_color": "#F7F2E4", "theme_color": "#123B2A", "icons": [{"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"}, {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}, {"src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}]}
+{
+  "name": "Processo Sem Pix",
+  "short_name": "Processo Sem Pix",
+  "lang": "pt-BR",
+  "description": "Verificação guiada contra o golpe do falso advogado e da falsa audiência: Justiça e Defensoria não liberam valor com Pix. Veredito, roteiro e evidências, tudo local, ferramenta educativa.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F7F2E4",
+  "theme_color": "#123B2A",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Verificar contato",
+      "short_name": "Verificar",
+      "description": "Começar a verificação guiada do contato",
+      "url": "./#verificar",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Registrar evidências",
+      "short_name": "Evidências",
+      "description": "Registrar as evidências do contato",
+      "url": "./#evidencias",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Casos salvos",
+      "short_name": "Salvos",
+      "description": "Ver os casos salvos neste aparelho",
+      "url": "./#salvos",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "screenshots/desktop.png",
+      "sizes": "1440x900",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Tela inicial da verificação em computador"
+    },
+    {
+      "src": "screenshots/celular.png",
+      "sizes": "390x844",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Tela inicial da verificação em celular"
+    }
+  ]
+}

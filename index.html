@@ -35,11 +35,55 @@
       <a href="#salvos">Salvos</a>
       <a href="#fontes">Fontes</a>
     </nav>
-    <span class="selo-offline" id="selo-rede" role="status">Offline pronto</span>
+    <span class="selo-offline" id="selo-rede" role="status">Online — funciona offline também</span>
   </div>
 </header>
 <main id="app" aria-live="polite">
-  <div class="estado-carregando" role="status" aria-busy="true">Carregando a verificação guiada…</div>
+  <!-- Estado inicial pré-renderizado (AUD-04/CLS 21/12/2026): a tela
+       inicial já nasce no HTML com a mesma marcação que telaInicio()
+       gera, para o rodapé não saltar quando o módulo carrega. -->
+  <section class="hero">
+    <span class="carimbo">Não pague antes de conferir</span>
+    <h1>O “advogado” pediu Pix para liberar seu processo?</h1>
+    <p class="sub">Confira em linguagem simples, em menos de dois minutos, se a mensagem que você
+    recebeu é o roteiro do golpe do falso advogado — ou da falsa audiência da Defensoria.
+    Tudo roda no seu aparelho, sem cadastro e sem enviar nada para ninguém.</p>
+    <p class="regra-ouro">A Justiça e a Defensoria Pública não liberam dinheiro de processo com Pix de custas, taxa ou qualquer pagamento antecipado. Se pediram Pix para “liberar” o valor, pare: é o roteiro do golpe.</p>
+    <div class="acoes">
+      <a class="botao perigo" href="#verificar">Recebi uma mensagem — verificar agora</a>
+      <a class="botao secundario" href="#fontes">Entender o golpe e as fontes</a>
+    </div>
+  </section>
+
+  <div class="grade" aria-label="Como o golpe funciona">
+    <article class="cartao"><span class="passo-num">1</span>
+      <h3>Chega de número novo</h3>
+      <p>WhatsApp com a foto e o nome do seu advogado — às vezes até com a voz dele, clonada.
+      Sabem número do processo, vara, juiz e valores: dado vazado não é prova de identidade.</p></article>
+    <article class="cartao"><span class="passo-num">2</span>
+      <h3>“Seu valor foi liberado”</h3>
+      <p>Disseram que o dinheiro do processo trabalhista, do INSS ou do precatório saiu e cai hoje —
+      se você pagar as “custas” antes, por Pix, agora.</p></article>
+    <article class="cartao"><span class="passo-num">3</span>
+      <h3>Pressa e sigilo</h3>
+      <p>“É hoje ou perde”, “não liga no escritório”. A pressa existe para você não confirmar
+      pelo número antigo — que é justamente a conferência que desmonta o golpe.</p></article>
+    <article class="cartao"><span class="passo-num">4</span>
+      <h3>Variante: falsa audiência</h3>
+      <p>Videochamada dizendo ser audiência da Defensoria, pedindo Pix, senha ou biometria.
+      A DPU alertou em 11/12/2026: audiência de verdade só pelo canal oficial do processo.</p></article>
+  </div>
+
+  <div class="grade" aria-label="O tamanho do problema">
+    <article class="cartao"><div class="numero-grande">4.388</div>
+      <p>denúncias do golpe do falso advogado registradas pela OAB-SP até o começo de 2026.</p></article>
+    <article class="cartao"><div class="numero-grande">2.677</div>
+      <p>denúncias do mesmo golpe na OAB-PR até junho de 2026.</p></article>
+    <article class="cartao"><h3>A conferência que resolve</h3>
+      <p>Ligue <strong>você mesmo</strong> para o número antigo do advogado ou do escritório —
+      o que você já tinha salvo antes da mensagem. Nunca confirme no número que chamou.</p></article>
+  </div>
+  <p class="muted">Ferramenta educativa de conferência: ela organiza os sinais do roteiro conhecido do golpe e não substitui a confirmação com o seu advogado pelo número conhecido, com a Defensoria ou com o tribunal. Nenhum resultado aqui é garantia absoluta — na dúvida, não pague e confirme pelo canal antigo.</p>
   <noscript><p class="erro">O Processo Sem Pix precisa de JavaScript para funcionar — toda a conferência é local, no seu aparelho.</p></noscript>
 </main>
 <footer class="rodape">

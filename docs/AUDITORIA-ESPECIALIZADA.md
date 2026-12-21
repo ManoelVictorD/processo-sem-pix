@@ -52,3 +52,25 @@ Cadeia referência→decisão→evidência: referência (arsenal 17/12 e
 baseline A92–A110) → decisão (acima, por tipo de projeto) →
 evidência (QA visual, axe, console zero, estados exercitados e CI
 verde no HEAD resultante deste fechamento; HEAD base d05c238ff61c2740ba6282f6845b7abb3bf7925b).
+
+## Auditoria especializada 2026-12-21 — Frente G (AUD-04/CLS)
+
+Base auditada: HEAD `5912ad5` (relido ao vivo via API antes do commit).
+Erro (AUD-04): CLS acima de 0,1 — placeholder "Carregando…" substituído pela tela inicial fazia o rodapé saltar; selo de rede trocava de largura.
+CLS local antes (1440/768/390px): 0,085 / 0,932 / 0,258. Depois: 0,000 / 0,000 / 0,000.
+Correção: tela inicial pré-renderizada no index.html com a mesma marcação de telaInicio(); selo nasce com o texto final online. Identidade preservada, nenhum conteúdo escondido.
+Regressão: `tests/cls-aud04-2026-12-21.test.js`. Suíte: 63 testes verdes (vitest). Overflow horizontal 0 e console
+limpo nos três tamanhos; screenshot pós-correção olhado como espectador
+(evidência no workspace do programa, auditoria 2026-12-21-0530).
+
+| Auditor | Veredito | Evidência |
+|---|---|---|
+| AUD-01 Design/personalidade | PASSA | Identidade inalterada; só estado inicial/reserva de altura. |
+| AUD-02 Layout visual | PASSA | Screenshot 1440/768/390 olhado; overflow 0, sem sobreposição/corte novo. |
+| AUD-03 UX/responsivo | PASSA | Fluxo inicial idêntico nos três tamanhos, sem salto de layout. |
+| AUD-04 Acessibilidade/performance | PASSA | CLS depois: 0,000 / 0,000 / 0,000 (limite 0,1), medido local com PerformanceObserver. |
+| AUD-05 Front-end/console | PASSA | Console limpo nos três tamanhos na medição local. |
+| AUD-06 Back-end/dados/segurança | PASSA | Sem mudança de contrato, dado ou superfície de segurança. |
+| AUD-07 Full stack | PASSA | Fluxo principal exercitado na medição; suíte verde. |
+| AUD-08 Arsenal aplicado | PASSA | Reserva de altura/pré-renderização do estado inicial (web.dev CLS) aplicada com medição antes/depois. |
+| AUD-09 Cético | PASSA | Re-medição independente pós-correção nos três tamanhos refutando o CLS anterior: 0,000 / 0,000 / 0,000. |

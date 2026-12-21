@@ -223,11 +223,13 @@ try {
   await mockApi(page);
 
   const htmlInicial = await (await fetch(url)).text();
-  checa("estado carregando (loading) no HTML inicial",
-    htmlInicial.includes("Carregando a verificação guiada"));
+  // AUD-04/CLS 21/12/2026: estado inicial pré-renderizado (sem salto).
+  checa("estado inicial pré-renderizado no HTML (hero, sem placeholder)",
+    htmlInicial.includes("Não pague antes de conferir") &&
+    !htmlInicial.includes("estado-carregando"));
   await page.goto(url, { waitUntil: "domcontentloaded", timeout: 30000 });
   await page.waitForTimeout(700);
-  checa("carregando removido após montar o app",
+  checa("sem placeholder após montar o app",
     await page.evaluate(() => !document.querySelector(".estado-carregando")));
   await page.goto(url + "#salvos", { waitUntil: "domcontentloaded", timeout: 30000 });
   await page.waitForTimeout(700);

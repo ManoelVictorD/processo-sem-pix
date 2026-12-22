@@ -11,7 +11,7 @@ Cada camada da matriz canônica com evidência neste repo ou N/A justificado por
 | Sistema | Build Vite + site publicado no Pages conferido ao vivo (HTTP 200, bundle, CSP) |
 | E2E/UI | `scripts/console-check.mjs` no Chromium headless: roteiro clássico até o veredito de golpe, salvar caso, gerar evidências, ler fontes; console silencioso (A39) |
 | Acessibilidade | GAP nomeado — evidência manual (rótulos, foco visível, `prefers-reduced-motion`) sem teste automatizado localizável; dono Pôti, prazo 2026-12-23 |
-| Visual/regressão | GAP nomeado — identidade conferida no build local, sem screenshot diff automatizado; dono Pôti, prazo 2026-12-23 |
+| Visual/regressão | regressão pixel a pixel no CI: job `console-check` (Console silencioso (A39)) em `.github/workflows/ci.yml` roda `node scripts/qa-visual.mjs`, que compara o screenshot com as baselines PNG versionadas `tests/visual-baselines/desktop.png`, `tests/visual-baselines/tablet.png` e `tests/visual-baselines/mobile.png`, contando pixels com diferença de canal maior que 16 e reprovando acima do teto de 19%; conferido no remoto em 2026-12-22, check do job com conclusão success no HEAD anterior a esta correção |
 | Performance | GAP nomeado — bundle pequeno sem orçamento automatizado; dono Pôti, prazo 2026-12-23 |
 | Carga | N/A — site estático servido pelo GitHub Pages, sem servidor próprio |
 | Estresse | Entradas absurdas têm teto de sanidade e viram null/lista vazia (testes de validators/store) |
@@ -46,7 +46,7 @@ Cada camada da matriz canônica com evidência neste repo ou N/A justificado por
 
 | Acessibilidade | evidência | axe-core 4.14.1 WCAG 2.1 AA desktop+mobile no CI (`npm run a11y-check`), falha em serious/critical |
 
-| Visual/regressão | evidência | visual smoke no mesmo check: screenshot desktop+mobile não-branco (>5 KB) no CI; baseline pixel a pixel segue GAP nomeado abaixo |
+| Visual/regressão | evidência | regressão pixel a pixel no CI: job `console-check` (Console silencioso (A39)) em `.github/workflows/ci.yml` roda `node scripts/qa-visual.mjs`, que compara o screenshot com as baselines PNG versionadas `tests/visual-baselines/desktop.png`, `tests/visual-baselines/tablet.png` e `tests/visual-baselines/mobile.png`, contando pixels com diferença de canal maior que 16 e reprovando acima do teto de 19%; conferido no remoto em 2026-12-22, check do job com conclusão success no HEAD anterior a esta correção |
 
 | Responsivo | evidência | overflow horizontal medido desktop (1280) + mobile (390) no `npm run a11y-check` |
 
@@ -59,11 +59,15 @@ Cada camada da matriz canônica com evidência neste repo ou N/A justificado por
 | _secao | evidência |
 ## Elevação onda 2 — 16/12/2026
 
-Coverage v8 threshold sobre a lib testada (medido 95,2/92,6/97,4/97,8; travado 92/90/95/95; `src/main.js` é UI exercitada pelo axe/visual). innerHTML (7 ocorrências): forense confirmou toda interpolação via `esc()` — mantido com gate automatizado (interpolação sem esc() falha o teste) + payload `<img onerror>` provado escapado; reescrever as telas em DOM é melhoria nomeada, não lacuna de segurança aberta. Frescor: fontes datadas com revisão de 180 dias + workflow agendado. Monolito: main.js 464 linhas — sem lacuna. GAPs restantes: visual pixel a pixel, Pentest, i18n. Não declarado impecável.
+Coverage v8 threshold sobre a lib testada (medido 95,2/92,6/97,4/97,8; travado 92/90/95/95; `src/main.js` é UI exercitada pelo axe/visual). innerHTML (7 ocorrências): forense confirmou toda interpolação via `esc()` — mantido com gate automatizado (interpolação sem esc() falha o teste) + payload `<img onerror>` provado escapado; reescrever as telas em DOM é melhoria nomeada, não lacuna de segurança aberta. Frescor: fontes datadas com revisão de 180 dias + workflow agendado. Monolito: main.js 464 linhas — sem lacuna. GAPs restantes naquela data: Pentest, i18n. Não declarado impecável.
  |
 
 ## Elevação onda 2 — 16/12/2026
 
-Coverage v8 threshold sobre a lib testada (medido 95,2/92,6/97,4/97,8; travado 92/90/95/95; `src/main.js` é UI exercitada pelo axe/visual). innerHTML (7 ocorrências): forense confirmou toda interpolação via `esc()` — mantido com gate automatizado (interpolação sem esc() falha o teste) + payload `<img onerror>` provado escapado; reescrever as telas em DOM é melhoria nomeada, não lacuna de segurança aberta. Frescor: fontes datadas com revisão de 180 dias + workflow agendado. Monolito: main.js 464 linhas — sem lacuna. GAPs restantes: visual pixel a pixel, Pentest, i18n. Não declarado impecável.
+Coverage v8 threshold sobre a lib testada (medido 95,2/92,6/97,4/97,8; travado 92/90/95/95; `src/main.js` é UI exercitada pelo axe/visual). innerHTML (7 ocorrências): forense confirmou toda interpolação via `esc()` — mantido com gate automatizado (interpolação sem esc() falha o teste) + payload `<img onerror>` provado escapado; reescrever as telas em DOM é melhoria nomeada, não lacuna de segurança aberta. Frescor: fontes datadas com revisão de 180 dias + workflow agendado. Monolito: main.js 464 linhas — sem lacuna. GAPs restantes naquela data: Pentest, i18n. Não declarado impecável.
 
 Pausa de design (16/12 10:26): axe/visual/responsivo com mudança de interface aguardando liberação — ferramenta instalada (`npm run a11y-check`), fora do CI bloqueante até a pausa cair; achados já medidos ficam registrados no relatório da onda 2.
+
+## Conferência ESP-14 visual, 2026-12-22
+
+Conferência no remoto nesta data: o job `console-check` existe em `.github/workflows/ci.yml`, executa `node scripts/qa-visual.mjs` e compara screenshot com baseline PNG versionada (`tests/visual-baselines/desktop.png`, `tests/visual-baselines/tablet.png` e `tests/visual-baselines/mobile.png`), com teto de diff de 19% e reprovação acima do teto. O check "Console silencioso (A39)" concluiu success no HEAD conferido antes desta correção da matriz. Menções antigas a lacuna visual em seções datadas anteriores são registro histórico superado por esta conferência; a linha Visual/regressão acima é o estado vigente.

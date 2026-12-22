@@ -10,9 +10,9 @@ Cada camada da matriz canônica com evidência neste repo ou N/A justificado por
 | Contrato/API | N/A — não há API; contrato interno é o esquema JSON de exportação, validado em `importarJSON`/`sanitizarCaso` |
 | Sistema | Build Vite + site publicado no Pages conferido ao vivo (HTTP 200, bundle, CSP) |
 | E2E/UI | `scripts/console-check.mjs` no Chromium headless: roteiro clássico até o veredito de golpe, salvar caso, gerar evidências, ler fontes; console silencioso (A39) |
-| Acessibilidade | GAP nomeado — evidência manual (rótulos, foco visível, `prefers-reduced-motion`) sem teste automatizado localizável; dono Pôti, prazo 2026-12-23 |
+| Acessibilidade | axe-core 4.14.1 no CI: o step QA visual 3 viewports + axe + baseline + console zero + estados (A94-A96) do job `console-check` (Console silencioso (A39)) em `.github/workflows/ci.yml` roda `node scripts/qa-visual.mjs`, que injeta o axe-core na página e reprova com violação serious ou critical nos 3 viewports; conferido no remoto em 2026-12-22, check do job com conclusão success no HEAD anterior a esta correção |
 | Visual/regressão | regressão pixel a pixel no CI: job `console-check` (Console silencioso (A39)) em `.github/workflows/ci.yml` roda `node scripts/qa-visual.mjs`, que compara o screenshot com as baselines PNG versionadas `tests/visual-baselines/desktop.png`, `tests/visual-baselines/tablet.png` e `tests/visual-baselines/mobile.png`, contando pixels com diferença de canal maior que 16 e reprovando acima do teto de 19%; conferido no remoto em 2026-12-22, check do job com conclusão success no HEAD anterior a esta correção |
-| Performance | GAP nomeado — bundle pequeno sem orçamento automatizado; dono Pôti, prazo 2026-12-23 |
+| Performance | orçamento automatizado no CI: o step Elevação, orçamento de performance do job `lint-test-build` (lint + testes + build) em `.github/workflows/ci.yml` roda `npm run perf-budget` (`scripts/perf-budget.mjs`, teto de 78000 bytes em `scripts/perf-budget.json` sobre `src` e `index.html`) e estouro reprova o CI; conferido no remoto em 2026-12-22, check do job com conclusão success no HEAD anterior a esta correção |
 | Carga | N/A — site estático servido pelo GitHub Pages, sem servidor próprio |
 | Estresse | Entradas absurdas têm teto de sanidade e viram null/lista vazia (testes de validators/store) |
 | Soak | N/A — sem processo de longa duração; service worker com cache versionado |
@@ -23,8 +23,8 @@ Cada camada da matriz canônica com evidência neste repo ou N/A justificado por
 | SCA | `npm audit`, Trivy, Dependency Review, Socket, SBOM CycloneDX, trava A36 de versões comprometidas |
 | Secret scan | Gitleaks histórico completo com trava A51, TruffleHog verified/unknown, secret scanning + push protection |
 | Fuzz | `scripts/fuzz.mjs`: 2000 iterações, seed fixo, invariantes do veredito e dos parsers |
-| Pentest | GAP nomeado — sem pentest dedicado registrado; dono Pôti, prazo 2026-12-23 |
-| Mutação | GAP nomeado — sem mutation testing automatizado; dono Pôti, prazo 2026-12-23 |
+| Pentest | GAP nomeado: há DAST semanal OWASP ZAP contra o site ao vivo (`.github/workflows/zap.yml`, corrida 50632589240 concluída success em 2026-12-20) e testes adversários de lógica e de escape na suíte do CI, mas nenhum pentest dedicado registrado contra a superfície do app (importação JSON, storage local e exibição de dados importados); dono Pôti, prazo 2026-12-23 |
+| Mutação | mutação dirigida no CI: o step Elevação, mutação dirigida do job `lint-test-build` (lint + testes + build) em `.github/workflows/ci.yml` roda `npm run mutation` (`scripts/mutation-check.mjs`): mutantes nomeados em cópia temporária e mutante vivo reprova o CI; conferido no remoto em 2026-12-22, check do job com conclusão success no HEAD anterior a esta correção |
 | Property-based | Invariantes geradas no fuzz (assinatura do golpe sempre domina; sinal extra nunca reduz pontos) |
 | Snapshot | Vereditos e registro de evidências com textos exatos conferidos nos testes funcionam como snapshot revisado |
 | Compatibilidade | JavaScript puro + APIs web estáveis; Chromium headless no CI; sem sintaxe experimental |
@@ -42,19 +42,21 @@ Cada camada da matriz canônica com evidência neste repo ou N/A justificado por
 | i18n | pt-BR completo: moeda, datas e linguagem simples em formato brasileiro; sem outro idioma no escopo |
 | Usabilidade | Passos curtos com linguagem simples, erro recuperável, mensagem pronta para o escritório |
 | Conformidade LGPD | Minimização: nenhum dado pessoal é enviado; caso salvo fica só no aparelho e pode ser apagado/exportado pela pessoa |
-| Firmware/HIL | N/A — não há firmware nem hardware |
+| Firmware/HIL | N/A: não há firmware nem hardware |
 
-| Acessibilidade | evidência | axe-core 4.14.1 WCAG 2.1 AA desktop+mobile no CI (`npm run a11y-check`), falha em serious/critical |
+GAPs abertos nesta data: 1 (Pentest dedicado; dono Pôti, prazo 2026-12-23). Correção pós-verificação cética de 2026-12-22: as linhas antigas de Acessibilidade, Performance e Mutação da tabela acima foram fechadas com a evidência executando no CI citada em cada linha, e o Pentest segue aberto e nomeado. Nenhuma conformidade integral é declarada com GAP aberto.
+
+| Acessibilidade | evidência | axe-core 4.14.1 no CI pelo step QA visual do job `console-check`, que roda `node scripts/qa-visual.mjs` e reprova com violação serious ou critical nos 3 viewports; o script `scripts/a11y-check.mjs` existe no repo, mas não é step do CI e não é citado como prova |
 
 | Visual/regressão | evidência | regressão pixel a pixel no CI: job `console-check` (Console silencioso (A39)) em `.github/workflows/ci.yml` roda `node scripts/qa-visual.mjs`, que compara o screenshot com as baselines PNG versionadas `tests/visual-baselines/desktop.png`, `tests/visual-baselines/tablet.png` e `tests/visual-baselines/mobile.png`, contando pixels com diferença de canal maior que 16 e reprovando acima do teto de 19%; conferido no remoto em 2026-12-22, check do job com conclusão success no HEAD anterior a esta correção |
 
-| Responsivo | evidência | overflow horizontal medido desktop (1280) + mobile (390) no `npm run a11y-check` |
+| Responsivo | evidência | overflow horizontal medido nos 3 viewports pelo step QA visual do job `console-check`, que roda `node scripts/qa-visual.mjs` e reprova com overflow maior que 1px |
 
 | Mutação | evidência | mutação dirigida (`npm run mutation`): mutantes nomeados em cópia temporária, suíte alvo mata todos ou CI vermelho |
 
 | Snapshot | evidência | snapshot determinístico da saída do núcleo em tests/elevacao (vitest/node snapshot versionado) |
 
-| Performance | evidência | orçamento de bytes da UI (`npm run perf-budget`, scripts/perf-budget.json) + load medido no a11y-check |
+| Performance | evidência | orçamento de bytes no CI pelo step Elevação, orçamento de performance do job `lint-test-build`, que roda `npm run perf-budget` com teto em `scripts/perf-budget.json` |
 
 | _secao | evidência |
 ## Elevação onda 2 — 16/12/2026
@@ -71,3 +73,7 @@ Pausa de design (16/12 10:26): axe/visual/responsivo com mudança de interface a
 ## Conferência ESP-14 visual, 2026-12-22
 
 Conferência no remoto nesta data: o job `console-check` existe em `.github/workflows/ci.yml`, executa `node scripts/qa-visual.mjs` e compara screenshot com baseline PNG versionada (`tests/visual-baselines/desktop.png`, `tests/visual-baselines/tablet.png` e `tests/visual-baselines/mobile.png`), com teto de diff de 19% e reprovação acima do teto. O check "Console silencioso (A39)" concluiu success no HEAD conferido antes desta correção da matriz. Menções antigas a lacuna visual em seções datadas anteriores são registro histórico superado por esta conferência; a linha Visual/regressão acima é o estado vigente.
+
+## Correção pós-verificação cética, 2026-12-22
+
+A verificação cética da passada ESP-08 a ESP-14 apontou que a primeira tabela desta matriz mantinha Acessibilidade, Performance, Pentest e Mutação como GAP nomeado enquanto linhas posteriores da mesma matriz traziam evidência dessas camadas. Conferência no remoto nesta data, job a job: Acessibilidade fecha pelo step QA visual do job `console-check`, que roda `node scripts/qa-visual.mjs` com axe-core reprovando violação serious ou critical nos 3 viewports; Performance fecha pelo step de orçamento do job `lint-test-build`, que roda `npm run perf-budget` com teto de 78000 bytes; Mutação fecha pelo step de mutação dirigida do mesmo job, que roda `npm run mutation` e reprova com mutante vivo. Os checks dos dois jobs concluíram success no HEAD conferido antes desta correção. A citação antiga de `npm run a11y-check` como prova de CI foi corrigida: esse script existe no repo, mas não é step do CI. Pentest não fecha: o DAST semanal OWASP ZAP e os testes adversários da suíte são evidência parcial e nenhum pentest dedicado contra a superfície do app está registrado, então o GAP continua aberto e nomeado, com dono Pôti e prazo 2026-12-23, refletido na declaração de GAPs abertos logo abaixo da primeira tabela. Nenhum GAP foi apagado sem prova.

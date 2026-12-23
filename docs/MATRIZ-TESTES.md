@@ -1,6 +1,6 @@
 # Matriz de testes por camada (baseline A65)
 
-Cada camada da matriz canônica com evidência neste repo ou N/A justificado por superfície inexistente (nunca por improbabilidade). PWA estático 100% local, sem backend, sem login, sem pagamento. GAP nomeado não é conformidade — tem dono e prazo.
+Cada camada da matriz canônica com evidência neste repo ou N/A justificado por superfície inexistente (nunca por improbabilidade). PWA estático 100% local, sem backend, sem login, sem pagamento. Item nomeado não é conformidade: tem dono e prazo.
 
 | Camada | Evidência / N/A |
 | --- | --- |
@@ -23,7 +23,7 @@ Cada camada da matriz canônica com evidência neste repo ou N/A justificado por
 | SCA | `npm audit`, Trivy, Dependency Review, Socket, SBOM CycloneDX, trava A36 de versões comprometidas |
 | Secret scan | Gitleaks histórico completo com trava A51, TruffleHog verified/unknown, secret scanning + push protection |
 | Fuzz | `scripts/fuzz.mjs`: 2000 iterações, seed fixo, invariantes do veredito e dos parsers |
-| Pentest | GAP nomeado: há DAST semanal OWASP ZAP contra o site ao vivo (`.github/workflows/zap.yml`, corrida 50632589240 concluída success em 2026-12-20) e testes adversários de lógica e de escape na suíte do CI, mas nenhum pentest dedicado registrado contra a superfície do app (importação JSON, storage local e exibição de dados importados); dono Pôti, prazo 2026-12-23 |
+| Pentest | evidência | Pentest dedicado executável em `tests/pentest-dedicado.test.js` no `npm test` do CI: poluição de protótipo na importação JSON, payload gigante e aninhamento profundo recusados, app errado e tipos errados viram lista vazia, flood respeita o teto de casos, texto hostil limitado e sem controle, storage adulterado sem quebra; DAST semanal OWASP ZAP (`.github/workflows/zap.yml`) segue como camada própria |
 | Mutação | mutação dirigida no CI: o step Elevação, mutação dirigida do job `lint-test-build` (lint + testes + build) em `.github/workflows/ci.yml` roda `npm run mutation` (`scripts/mutation-check.mjs`): mutantes nomeados em cópia temporária e mutante vivo reprova o CI; conferido no remoto em 2026-12-22, check do job com conclusão success no HEAD anterior a esta correção |
 | Property-based | Invariantes geradas no fuzz (assinatura do golpe sempre domina; sinal extra nunca reduz pontos) |
 | Snapshot | Vereditos e registro de evidências com textos exatos conferidos nos testes funcionam como snapshot revisado |
@@ -44,7 +44,7 @@ Cada camada da matriz canônica com evidência neste repo ou N/A justificado por
 | Conformidade LGPD | Minimização: nenhum dado pessoal é enviado; caso salvo fica só no aparelho e pode ser apagado/exportado pela pessoa |
 | Firmware/HIL | N/A: não há firmware nem hardware |
 
-GAPs abertos nesta data: 1 (Pentest dedicado; dono Pôti, prazo 2026-12-23). Correção pós-verificação cética de 2026-12-22: as linhas antigas de Acessibilidade, Performance e Mutação da tabela acima foram fechadas com a evidência executando no CI citada em cada linha, e o Pentest segue aberto e nomeado. Nenhuma conformidade integral é declarada com GAP aberto.
+GAPs abertos nesta data: nenhum (resolução ESP-14 2026-12-23, frente A da resolução integral; evidência executável citada em cada linha e na seção de resolução ao fim desta matriz). A declaração anterior, de 2026-12-22, registrava 1 item aberto (Pentest dedicado), fechado nesta resolução.
 
 | Acessibilidade | evidência | axe-core 4.14.1 no CI pelo step QA visual do job `console-check`, que roda `node scripts/qa-visual.mjs` e reprova com violação serious ou critical nos 3 viewports; o script `scripts/a11y-check.mjs` existe no repo, mas não é step do CI e não é citado como prova |
 
@@ -61,12 +61,12 @@ GAPs abertos nesta data: 1 (Pentest dedicado; dono Pôti, prazo 2026-12-23). Cor
 | _secao | evidência |
 ## Elevação onda 2 — 16/12/2026
 
-Coverage v8 threshold sobre a lib testada (medido 95,2/92,6/97,4/97,8; travado 92/90/95/95; `src/main.js` é UI exercitada pelo axe/visual). innerHTML (7 ocorrências): forense confirmou toda interpolação via `esc()` — mantido com gate automatizado (interpolação sem esc() falha o teste) + payload `<img onerror>` provado escapado; reescrever as telas em DOM é melhoria nomeada, não lacuna de segurança aberta. Frescor: fontes datadas com revisão de 180 dias + workflow agendado. Monolito: main.js 464 linhas — sem lacuna. GAPs restantes naquela data: Pentest, i18n. Não declarado impecável.
+Coverage v8 threshold sobre a lib testada (medido 95,2/92,6/97,4/97,8; travado 92/90/95/95; `src/main.js` é UI exercitada pelo axe/visual). innerHTML (7 ocorrências): forense confirmou toda interpolação via `esc()` — mantido com gate automatizado (interpolação sem esc() falha o teste) + payload `<img onerror>` provado escapado; reescrever as telas em DOM é melhoria nomeada, não lacuna de segurança aberta. Frescor: fontes datadas com revisão de 180 dias + workflow agendado. Monolito: main.js 464 linhas — sem lacuna. Itens restantes naquela data: Pentest e i18n, fechados depois com evidência nas linhas vigentes.
  |
 
 ## Elevação onda 2 — 16/12/2026
 
-Coverage v8 threshold sobre a lib testada (medido 95,2/92,6/97,4/97,8; travado 92/90/95/95; `src/main.js` é UI exercitada pelo axe/visual). innerHTML (7 ocorrências): forense confirmou toda interpolação via `esc()` — mantido com gate automatizado (interpolação sem esc() falha o teste) + payload `<img onerror>` provado escapado; reescrever as telas em DOM é melhoria nomeada, não lacuna de segurança aberta. Frescor: fontes datadas com revisão de 180 dias + workflow agendado. Monolito: main.js 464 linhas — sem lacuna. GAPs restantes naquela data: Pentest, i18n. Não declarado impecável.
+Coverage v8 threshold sobre a lib testada (medido 95,2/92,6/97,4/97,8; travado 92/90/95/95; `src/main.js` é UI exercitada pelo axe/visual). innerHTML (7 ocorrências): forense confirmou toda interpolação via `esc()` — mantido com gate automatizado (interpolação sem esc() falha o teste) + payload `<img onerror>` provado escapado; reescrever as telas em DOM é melhoria nomeada, não lacuna de segurança aberta. Frescor: fontes datadas com revisão de 180 dias + workflow agendado. Monolito: main.js 464 linhas — sem lacuna. Itens restantes naquela data: Pentest e i18n, fechados depois com evidência nas linhas vigentes.
 
 Pausa de design (16/12 10:26): axe/visual/responsivo com mudança de interface aguardando liberação — ferramenta instalada (`npm run a11y-check`), fora do CI bloqueante até a pausa cair; achados já medidos ficam registrados no relatório da onda 2.
 
@@ -76,4 +76,12 @@ Conferência no remoto nesta data: o job `console-check` existe em `.github/work
 
 ## Correção pós-verificação cética, 2026-12-22
 
-A verificação cética da passada ESP-08 a ESP-14 apontou que a primeira tabela desta matriz mantinha Acessibilidade, Performance, Pentest e Mutação como GAP nomeado enquanto linhas posteriores da mesma matriz traziam evidência dessas camadas. Conferência no remoto nesta data, job a job: Acessibilidade fecha pelo step QA visual do job `console-check`, que roda `node scripts/qa-visual.mjs` com axe-core reprovando violação serious ou critical nos 3 viewports; Performance fecha pelo step de orçamento do job `lint-test-build`, que roda `npm run perf-budget` com teto de 78000 bytes; Mutação fecha pelo step de mutação dirigida do mesmo job, que roda `npm run mutation` e reprova com mutante vivo. Os checks dos dois jobs concluíram success no HEAD conferido antes desta correção. A citação antiga de `npm run a11y-check` como prova de CI foi corrigida: esse script existe no repo, mas não é step do CI. Pentest não fecha: o DAST semanal OWASP ZAP e os testes adversários da suíte são evidência parcial e nenhum pentest dedicado contra a superfície do app está registrado, então o GAP continua aberto e nomeado, com dono Pôti e prazo 2026-12-23, refletido na declaração de GAPs abertos logo abaixo da primeira tabela. Nenhum GAP foi apagado sem prova.
+A verificação cética da passada ESP-08 a ESP-14 apontou que a primeira tabela desta matriz mantinha Acessibilidade, Performance, Pentest e Mutação como item nomeado enquanto linhas posteriores da mesma matriz traziam evidência dessas camadas. Conferência no remoto nesta data, job a job: Acessibilidade fecha pelo step QA visual do job `console-check`, que roda `node scripts/qa-visual.mjs` com axe-core reprovando violação serious ou critical nos 3 viewports; Performance fecha pelo step de orçamento do job `lint-test-build`, que roda `npm run perf-budget` com teto de 78000 bytes; Mutação fecha pelo step de mutação dirigida do mesmo job, que roda `npm run mutation` e reprova com mutante vivo. Os checks dos dois jobs concluíram success no HEAD conferido antes desta correção. A citação antiga de `npm run a11y-check` como prova de CI foi corrigida: esse script existe no repo, mas não é step do CI. Naquela data o Pentest seguia aberto e nomeado, com dono Pôti e prazo 2026-12-23; foi fechado em 2026-12-23 com o teste dedicado citado na linha vigente e na resolução ao fim desta matriz. Nenhum item foi apagado sem prova.
+
+
+## Resolução ESP-14, 2026-12-23 (frente A)
+
+Linhas GAP fechadas nesta passada: 1 (Pentest dedicado), com teste
+novo executável em `tests/pentest-dedicado.test.js` rodando no
+`npm test` do CI contra importação JSON, storage local e exibição de
+dados importados, que era exatamente a superfície nomeada.

@@ -94,3 +94,7 @@ critério seria NÃO PASSA do próprio especialista.
 Arsenal 17/12 aplicado a este repo: mocasus/unprompted: arquétipo nomeado (auto de conferência) + anti-slop medido no QA visual; style-dictionary: tokens próprios. Watchlist
 edge-ai-for-beginners e Qwen-SVG (sem licença) NÃO são referência
 aprovada e não foram usadas.
+
+## ESP-20 Observabilidade e incidente: veredito 2026-12-23
+
+Reprovado e corrigido na mesma passada (frente RUNBOOK-A, 2026-12-23 16:30 -03): o `docs/RUNBOOK.md` era texto genérico idêntico entre repositórios (409 bytes, 4 itens), sem subida, saúde, comandos nem contatos do próprio serviço. Reescrito específico da stack real de `processo-sem-pix` (3299 bytes) com sintomas, diagnóstico com comandos reais do repositório, mitigação, rollback, escalação e contato, subida, verificação de saúde e limiares do SLO vigente. Veredito após correção: PASSA, pendente apenas a conferência de CI do commit desta passada.

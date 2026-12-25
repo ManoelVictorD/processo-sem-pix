@@ -11,19 +11,19 @@ export const REGRA_DE_OURO =
 export const FONTES = [
   {
     id: 'oab-sp',
-    rotulo: 'OAB-SP — denúncias do golpe do falso advogado',
+    rotulo: 'OAB-SP, denúncias do golpe do falso advogado',
     fato: '4.388 denúncias registradas até o começo de 2026, segundo a OAB-SP.',
     data: 'começo de 2026',
   },
   {
     id: 'oab-pr',
-    rotulo: 'OAB-PR — denúncias do mesmo golpe',
+    rotulo: 'OAB-PR, denúncias do mesmo golpe',
     fato: '2.677 denúncias até junho de 2026, segundo a OAB-PR.',
     data: 'junho de 2026',
   },
   {
     id: 'dpu-audiencia',
-    rotulo: 'Defensoria Pública da União (DPU) — alerta da falsa audiência',
+    rotulo: 'Defensoria Pública da União (DPU), alerta da falsa audiência',
     fato: 'Em 11/12/2026 a DPU alertou para videochamadas falsas de “audiência” que pedem Pix, senha ou biometria. Audiência de verdade acontece só pelo canal oficial informado no processo.',
     data: '11/12/2026',
   },
@@ -63,7 +63,7 @@ export const PEDIDOS = [
   { id: 'instalar-app', rotulo: 'Instalar aplicativo ou compartilhar a tela do celular', golpe: true },
   { id: 'dados-bancarios', rotulo: 'Dados bancários completos (agência, conta, cartão)', golpe: false },
   { id: 'link-cadastro', rotulo: 'Clicar em link para “cadastrar a conta” ou “confirmar dados”', golpe: false },
-  { id: 'nada', rotulo: 'Nada ainda — só avisaram que o valor saiu / vai sair', golpe: false },
+  { id: 'nada', rotulo: 'Nada ainda, só avisaram que o valor saiu / vai sair', golpe: false },
 ];
 
 export const SINAIS = [
@@ -85,7 +85,7 @@ export const SINAIS = [
   {
     id: 'valor-hoje', peso: 15,
     rotulo: 'Disse que o valor já está liberado e cai hoje',
-    explicacao: 'Liberação de valor segue o andamento do processo e cai na conta indicada nos autos — não depende de um pagamento seu no mesmo dia.',
+    explicacao: 'Liberação de valor segue o andamento do processo e cai na conta indicada nos autos, não depende de um pagamento seu no mesmo dia.',
   },
   {
     id: 'ameaca-perder', peso: 15,
@@ -137,14 +137,14 @@ export const CONFERENCIAS = {
 export const ROTEIRO_GOLPE = [
   'Não pague nada e não passe senha, código nem biometria.',
   'Não responda mais nesse número e não clique em nenhum link da conversa.',
-  'Ligue você mesmo para o número antigo do advogado ou do escritório — o que você já tinha salvo antes dessa mensagem — e conte o que aconteceu.',
+  'Ligue você mesmo para o número antigo do advogado ou do escritório, o que você já tinha salvo antes dessa mensagem, e conte o que aconteceu.',
   'Guarde as evidências: prints da conversa com o número visível, áudios, o valor e a chave Pix que pediram. Use a aba Evidências deste app para registrar tudo.',
   'Denuncie: registre boletim de ocorrência (pode ser online, na delegacia virtual do seu estado) e avise a OAB do seu estado sobre o uso do nome do advogado.',
   'Bloqueie o número depois de guardar os prints.',
 ];
 
 export const ROTEIRO_JA_PAGOU = [
-  'Ligue AGORA para o seu banco, pelo número oficial do cartão ou do aplicativo, e peça a contestação do Pix pelo MED (Mecanismo Especial de Devolução) — quanto antes, maior a chance de bloquear o dinheiro na conta de destino.',
+  'Ligue AGORA para o seu banco, pelo número oficial do cartão ou do aplicativo, e peça a contestação do Pix pelo MED (Mecanismo Especial de Devolução), quanto antes, maior a chance de bloquear o dinheiro na conta de destino.',
   'Não pague nenhum “valor adicional” para recuperar o primeiro: isso é a segunda parte do golpe.',
   'Guarde comprovante, prints, número, chave Pix de destino e horários. Registre tudo na aba Evidências.',
   'Registre boletim de ocorrência e leve o registro do banco junto.',
@@ -162,4 +162,4 @@ export const MENSAGEM_ESCRITORIO =
   'Olá, recebi uma mensagem de um número que diz ser vocês, falando que meu processo foi liberado e pedindo um pagamento. Antes de fazer qualquer coisa, quero confirmar por aqui: foram vocês que me chamaram? Podem me passar o andamento do meu processo por este número mesmo?';
 
 export const AVISO_SIMULACAO =
-  'Ferramenta educativa de conferência: ela organiza os sinais do roteiro conhecido do golpe e não substitui a confirmação com o seu advogado pelo número conhecido, com a Defensoria ou com o tribunal. Nenhum resultado aqui é garantia absoluta — na dúvida, não pague e confirme pelo canal antigo.';
+  'Ferramenta educativa de conferência: ela organiza os sinais do roteiro conhecido do golpe e não substitui a confirmação com o seu advogado pelo número conhecido, com a Defensoria ou com o tribunal. Nenhum resultado aqui é garantia absoluta, na dúvida, não pague e confirme pelo canal antigo.';

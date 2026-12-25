@@ -6,13 +6,13 @@ import { CANAIS, FONTES, PEDIDOS, QUEM_DIZ, REGRA_DE_OURO, SINAIS } from './regr
 import { avaliar } from './verificacao.js';
 import { formatarDataHora, formatarReais, tipoChavePix } from './validators.js';
 
-const rotulo = (lista, id) => lista.find((item) => item.id === id)?.rotulo ?? id ?? '—';
+const rotulo = (lista, id) => lista.find((item) => item.id === id)?.rotulo ?? id ?? '-';
 
 export function textoEvidencias(caso) {
   const veredito = avaliar(caso.respostas);
   const e = caso.evidencias;
   const linhas = [
-    'REGISTRO DE EVIDÊNCIAS — SUSPEITA DE GOLPE DO FALSO ADVOGADO/DEFENSOR',
+    'REGISTRO DE EVIDÊNCIAS, SUSPEITA DE GOLPE DO FALSO ADVOGADO/DEFENSOR',
     `Gerado pelo Processo Sem Pix em ${formatarDataHora(caso.criadoEm)} (registro local, feito pela própria pessoa).`,
     '',
     `VEREDITO DA CONFERÊNCIA GUIADA: ${veredito.titulo}`,

@@ -63,7 +63,7 @@ const RAZAO_PEDIDO_GOLPE = {
   'pix-custas': 'Pediu Pix de “custas”: custas de verdade são pagas por guia oficial do tribunal, nunca por chave Pix enviada em mensagem. Justiça e Defensoria não liberam valor com Pix.',
   'pix-liberar': 'Pediu Pix para “liberar” o valor: nenhum valor de processo é liberado mediante pagamento antecipado por mensagem. É a assinatura do golpe do falso advogado.',
   senha: 'Pediu senha: advogado, defensor, juiz e servidor nunca pedem senha de banco ou Gov.br. Quem pede é golpista.',
-  biometria: 'Pediu biometria/selfie de validação: é o roteiro da falsa audiência alertado pela DPU em 11/12/2026 — serve para abrir conta e movimentar dinheiro no seu nome.',
+  biometria: 'Pediu biometria/selfie de validação: é o roteiro da falsa audiência alertado pela DPU em 11/12/2026, serve para abrir conta e movimentar dinheiro no seu nome.',
   'codigo-sms': 'Pediu código de SMS/aplicativo: esse código é a chave da sua conta. Nenhum profissional legítimo pede.',
   'instalar-app': 'Pediu para instalar aplicativo ou compartilhar a tela: assim o golpista vê e comanda o seu celular, inclusive o banco.',
 };
@@ -86,7 +86,7 @@ export function avaliar(entrada) {
     if (pedido.golpe) regrasDuras.push(RAZAO_PEDIDO_GOLPE[id]);
     else if (id === 'dados-bancarios') {
       pontos += 25;
-      razoes.push({ peso: 25, texto: 'Pediu dados bancários completos: para receber valor de processo, basta a conta indicada nos autos — ninguém precisa do seu cartão nem de dados completos por mensagem.' });
+      razoes.push({ peso: 25, texto: 'Pediu dados bancários completos: para receber valor de processo, basta a conta indicada nos autos, ninguém precisa do seu cartão nem de dados completos por mensagem.' });
     } else if (id === 'link-cadastro') {
       pontos += 20;
       razoes.push({ peso: 20, texto: 'Mandou link para “cadastrar a conta”: link em mensagem é a porta da página falsa que rouba senha e dados. Cadastro de conta para receber valor é feito no processo, não por link.' });
@@ -94,7 +94,7 @@ export function avaliar(entrada) {
   }
 
   if (r.ligouNumeroAntigo === 'negou') {
-    regrasDuras.push('Você ligou no número antigo e disseram que não foram eles: confirmado — quem chamou não é o seu advogado/escritório.');
+    regrasDuras.push('Você ligou no número antigo e disseram que não foram eles: confirmado, quem chamou não é o seu advogado/escritório.');
   }
   if (r.oab === 'nao-confere') {
     regrasDuras.push('O número da OAB informado não confere no cadastro oficial: profissional de verdade tem inscrição verificável.');
@@ -122,15 +122,15 @@ export function avaliar(entrada) {
   // regra dura (a decisão abaixo olha regrasDuras primeiro).
   if (r.ligouNumeroAntigo === 'confirmou') {
     pontos -= 30;
-    tranquilizadores.push('Você confirmou no número antigo que foram eles — é a conferência mais forte que existe.');
+    tranquilizadores.push('Você confirmou no número antigo que foram eles, é a conferência mais forte que existe.');
   }
   if (r.oab === 'confere') {
     pontos -= 10;
-    tranquilizadores.push('O número da OAB confere no cadastro oficial (atenção: golpista também pode citar o número verdadeiro do advogado — confira o telefone no cadastro, não só o número).');
+    tranquilizadores.push('O número da OAB confere no cadastro oficial (atenção: golpista também pode citar o número verdadeiro do advogado, confira o telefone no cadastro, não só o número).');
   }
   if (r.canal === 'whatsapp-conhecido') {
     pontos -= 10;
-    tranquilizadores.push('Veio do número que você já conhecia (ainda assim, número conhecido pode ser clonado — pedido de Pix continua sendo sinal de golpe).');
+    tranquilizadores.push('Veio do número que você já conhecia (ainda assim, número conhecido pode ser clonado, pedido de Pix continua sendo sinal de golpe).');
   }
   if (r.audienciaOficial === 'sim') {
     pontos -= 10;
@@ -140,13 +140,13 @@ export function avaliar(entrada) {
 
   const conferenciasPendentes = [];
   if (r.ligouNumeroAntigo === 'nao' || r.ligouNumeroAntigo === 'sem-resposta') {
-    conferenciasPendentes.push('Ligue você mesmo para o número antigo do advogado/escritório (o salvo antes dessa mensagem) — nunca para o número que chamou.');
+    conferenciasPendentes.push('Ligue você mesmo para o número antigo do advogado/escritório (o salvo antes dessa mensagem), nunca para o número que chamou.');
   }
   if (r.oab === 'nao-conferi' || r.oab === 'nao-informou') {
     conferenciasPendentes.push('Confira nome e número da OAB no Cadastro Nacional dos Advogados (cna.oab.org.br) e compare o telefone do cadastro com o número que chamou.');
   }
   if (r.canal === 'videochamada' && r.audienciaOficial !== 'sim') {
-    conferenciasPendentes.push('Confirme a audiência só pelo canal oficial informado no processo (intimação, Defensoria ou tribunal) — nunca pelo link da mensagem.');
+    conferenciasPendentes.push('Confirme a audiência só pelo canal oficial informado no processo (intimação, Defensoria ou tribunal), nunca pelo link da mensagem.');
   }
 
   let nivel;
@@ -154,24 +154,24 @@ export function avaliar(entrada) {
   let resumo;
   if (regrasDuras.length > 0) {
     nivel = 'golpe-quase-certo';
-    titulo = 'Golpe quase certo — não pague';
+    titulo = 'Golpe quase certo, não pague';
     resumo = 'O pedido que fizeram é a assinatura do golpe do falso advogado/defensor. Não importa foto, voz igual ou dados corretos do processo: pare agora e siga o roteiro.';
   } else if (pontos >= 50) {
     nivel = 'alto-risco';
-    titulo = 'Alto risco — trate como golpe';
+    titulo = 'Alto risco, trate como golpe';
     resumo = 'Os sinais somados são os do roteiro conhecido. Não pague nada, não passe dados e confirme pelo número antigo antes de qualquer passo.';
   } else if (pontos >= 25) {
     nivel = 'suspeito';
-    titulo = 'Suspeito — não pague ainda';
+    titulo = 'Suspeito, não pague ainda';
     resumo = 'Há sinais suficientes para parar. Faça as conferências pendentes abaixo; enquanto não confirmar pelo canal antigo, não pague e não passe dados.';
   } else if (pontos > 0) {
     nivel = 'poucos-sinais';
-    titulo = 'Poucos sinais — confirme mesmo assim';
+    titulo = 'Poucos sinais, confirme mesmo assim';
     resumo = 'Poucos sinais do roteiro, mas a conferência pelo número conhecido continua obrigatória antes de pagar qualquer coisa ou passar dados.';
   } else {
     nivel = 'sem-sinais';
     titulo = 'Sem sinais neste roteiro';
-    resumo = 'Nenhum sinal do golpe conhecido apareceu nas suas respostas. Isso não é garantia absoluta: se em algum momento pedirem Pix, senha, código ou biometria, volte aqui — e confirme pelo número conhecido antes de qualquer pagamento.';
+    resumo = 'Nenhum sinal do golpe conhecido apareceu nas suas respostas. Isso não é garantia absoluta: se em algum momento pedirem Pix, senha, código ou biometria, volte aqui, e confirme pelo número conhecido antes de qualquer pagamento.';
   }
 
   const roteiro = [];

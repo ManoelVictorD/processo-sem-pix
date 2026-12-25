@@ -15,6 +15,6 @@ describe('CLS AUD-04 2026-12-21', () => {
     expect(html).not.toContain('estado-carregando');
   });
   it('selo de rede nasce com o texto final (sem troca de largura)', () => {
-    expect(html).toContain('Online — funciona offline também');
+    expect(html).toContain('Online, funciona offline também');
   });
 });

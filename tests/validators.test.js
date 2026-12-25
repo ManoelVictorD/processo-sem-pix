@@ -43,7 +43,7 @@ describe('parseValorBR e formatarReais', () => {
   it('formata com agrupamento', () => {
     expect(formatarReais(123456)).toBe('R$ 1.234,56');
     expect(formatarReais(50)).toBe('R$ 0,50');
-    expect(formatarReais(-1)).toBe('—');
+    expect(formatarReais(-1)).toBe('-');
   });
 });
 
@@ -84,7 +84,7 @@ describe('data/hora e texto', () => {
     expect(parseDataHoraLocal('2026-02-31T10:00')).toBeNull();
     expect(parseDataHoraLocal('15/12/2026 14:30')).toBeNull();
     expect(parseDataHoraLocal(null)).toBeNull();
-    expect(formatarDataHora('lixo')).toBe('—');
+    expect(formatarDataHora('lixo')).toBe('-');
   });
   it('sanitiza controle e respeita teto', () => {
     expect(sanitizarTexto('  a\u0000b\u001fc  ')).toBe('abc');

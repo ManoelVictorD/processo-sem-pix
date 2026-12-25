@@ -55,7 +55,7 @@ export function parseValorBR(entrada) {
 }
 
 export function formatarReais(centavos) {
-  if (!Number.isSafeInteger(centavos) || centavos < 0) return '—';
+  if (!Number.isSafeInteger(centavos) || centavos < 0) return '-';
   const reais = Math.floor(centavos / 100);
   const cent = String(centavos % 100).padStart(2, '0');
   const agrupado = String(reais).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
@@ -104,7 +104,7 @@ export function parseDataHoraLocal(entrada) {
 
 export function formatarDataHora(iso) {
   const data = new Date(iso);
-  if (Number.isNaN(data.getTime())) return '—';
+  if (Number.isNaN(data.getTime())) return '-';
   const p = (n) => String(n).padStart(2, '0');
   return `${p(data.getDate())}/${p(data.getMonth() + 1)}/${data.getFullYear()} às ${p(data.getHours())}:${p(data.getMinutes())}`;
 }

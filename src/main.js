@@ -51,7 +51,7 @@ async function copiar(texto, aviso) {
     await navigator.clipboard.writeText(texto);
     toast(aviso);
   } catch {
-    toast('Não consegui copiar automaticamente — selecione o texto e copie manualmente.');
+    toast('Não consegui copiar automaticamente, selecione o texto e copie manualmente.');
   }
 }
 
@@ -64,11 +64,11 @@ function telaInicio() {
     <span class="carimbo">Não pague antes de conferir</span>
     <h1>O “advogado” pediu Pix para liberar seu processo?</h1>
     <p class="sub">Confira em linguagem simples, em menos de dois minutos, se a mensagem que você
-    recebeu é o roteiro do golpe do falso advogado — ou da falsa audiência da Defensoria.
+    recebeu é o roteiro do golpe do falso advogado, ou da falsa audiência da Defensoria.
     Tudo roda no seu aparelho, sem cadastro e sem enviar nada para ninguém.</p>
     <p class="regra-ouro">${esc(REGRA_DE_OURO)}</p>
     <div class="acoes">
-      <a class="botao perigo" href="#verificar">Recebi uma mensagem — verificar agora</a>
+      <a class="botao perigo" href="#verificar">Recebi uma mensagem, verificar agora</a>
       <a class="botao secundario" href="#fontes">Entender o golpe e as fontes</a>
     </div>
     ${salvos ? `<p class="muted">Você tem ${salvos} caso(s) salvo(s) neste aparelho. <a href="#salvos">Ver salvos</a></p>` : ''}
@@ -77,16 +77,15 @@ function telaInicio() {
   <div class="grade" aria-label="Como o golpe funciona">
     <article class="cartao"><span class="passo-num">1</span>
       <h3>Chega de número novo</h3>
-      <p>WhatsApp com a foto e o nome do seu advogado — às vezes até com a voz dele, clonada.
+      <p>WhatsApp com a foto e o nome do seu advogado, às vezes até com a voz dele, clonada.
       Sabem número do processo, vara, juiz e valores: dado vazado não é prova de identidade.</p></article>
     <article class="cartao"><span class="passo-num">2</span>
       <h3>“Seu valor foi liberado”</h3>
-      <p>Disseram que o dinheiro do processo trabalhista, do INSS ou do precatório saiu e cai hoje —
-      se você pagar as “custas” antes, por Pix, agora.</p></article>
+      <p>Disseram que o dinheiro do processo trabalhista, do INSS ou do precatório saiu e cai hoje, se você pagar as “custas” antes, por Pix, agora.</p></article>
     <article class="cartao"><span class="passo-num">3</span>
       <h3>Pressa e sigilo</h3>
       <p>“É hoje ou perde”, “não liga no escritório”. A pressa existe para você não confirmar
-      pelo número antigo — que é justamente a conferência que desmonta o golpe.</p></article>
+      pelo número antigo, que é justamente a conferência que desmonta o golpe.</p></article>
     <article class="cartao"><span class="passo-num">4</span>
       <h3>Variante: falsa audiência</h3>
       <p>Videochamada dizendo ser audiência da Defensoria, pedindo Pix, senha ou biometria.
@@ -99,8 +98,7 @@ function telaInicio() {
     <article class="cartao"><div class="numero-grande">2.677</div>
       <p>denúncias do mesmo golpe na OAB-PR até junho de 2026.</p></article>
     <article class="cartao"><h3>A conferência que resolve</h3>
-      <p>Ligue <strong>você mesmo</strong> para o número antigo do advogado ou do escritório —
-      o que você já tinha salvo antes da mensagem. Nunca confirme no número que chamou.</p></article>
+      <p>Ligue <strong>você mesmo</strong> para o número antigo do advogado ou do escritório, o que você já tinha salvo antes da mensagem. Nunca confirme no número que chamou.</p></article>
   </div>
   <p class="muted">${esc(AVISO_SIMULACAO)}</p>`;
 }
@@ -151,14 +149,13 @@ function telaVerificar() {
     <fieldset><legend>E o número da OAB de quem chamou?</legend>
       ${opcoesRadio('oab', CONFERENCIAS.oab, r.oab)}
       <p class="muted">Confira no Cadastro Nacional dos Advogados:
-        <a href="https://cna.oab.org.br/" target="_blank" rel="noopener noreferrer">cna.oab.org.br</a>
-        — compare também o telefone do cadastro com o número que chamou.</p></fieldset>
+        <a href="https://cna.oab.org.br/" target="_blank" rel="noopener noreferrer">cna.oab.org.br</a>, compare também o telefone do cadastro com o número que chamou.</p></fieldset>
     <fieldset><legend>Se houve “audiência” por vídeo, ela está no canal oficial?</legend>
       ${opcoesRadio('audienciaOficial', CONFERENCIAS.audienciaOficial, r.audienciaOficial)}</fieldset>`;
   }
   app.innerHTML = `
   <h1>Verificação guiada</h1>
-  <p class="muted">Passo ${estado.passo} de ${TOTAL_PASSOS} — responda como foi, sem pressa.
+  <p class="muted">Passo ${estado.passo} de ${TOTAL_PASSOS}, responda como foi, sem pressa.
   Nada sai do seu aparelho.</p>
   <div class="progresso" aria-hidden="true">${progresso}</div>
   <form id="form-verificar">${corpo}
@@ -243,7 +240,7 @@ function telaVeredito() {
     <p class="muted">${esc(AVISO_SIMULACAO)}</p>
   </section>`;
   document.getElementById('copiar-mensagem').addEventListener('click', () =>
-    copiar(MENSAGEM_ESCRITORIO, 'Mensagem copiada — cole no número antigo do escritório.'));
+    copiar(MENSAGEM_ESCRITORIO, 'Mensagem copiada, cole no número antigo do escritório.'));
   document.getElementById('salvar-caso').addEventListener('click', () => {
     const caso = estado.casoAtual ?? criarCaso(estado.respostas, estado.evidencias);
     const salvo = salvarCaso(caso);
@@ -269,7 +266,7 @@ function telaEvidencias() {
   const e = estado.evidencias;
   app.innerHTML = `
   <h1>Registro de evidências</h1>
-  <p>Preencha o que você tiver — é o registro que o banco, a delegacia e o advogado de verdade
+  <p>Preencha o que você tiver, é o registro que o banco, a delegacia e o advogado de verdade
   vão pedir. Fica só neste aparelho; você exporta quando quiser.</p>
   <form id="form-evidencias">
     <label class="campo">Quando o contato chegou?
@@ -286,7 +283,7 @@ function telaEvidencias() {
     <label class="campo">Valor que pediram (R$)
       <input type="text" name="valorPedido" inputmode="decimal" autocomplete="off"
         placeholder="850,00" value="${esc(e.valorPedido ?? '')}"></label>
-    <label class="campo">Chave Pix que pediram (registre para o boletim — não pague)
+    <label class="campo">Chave Pix que pediram (registre para o boletim, não pague)
       <input type="text" name="chavePixPedida" maxlength="500" autocomplete="off"
         value="${esc(e.chavePixPedida ?? '')}"></label>
     <label class="campo">Resumo do que aconteceu, com suas palavras
@@ -328,7 +325,7 @@ function telaEvidencias() {
     const destino = document.getElementById('registro-gerado');
     destino.innerHTML = `
       <section class="cartao espaco-topo">
-        <h2>Registro gerado ${salvo ? 'e salvo neste aparelho' : '(não foi possível salvar — baixe agora)'}</h2>
+        <h2>Registro gerado ${salvo ? 'e salvo neste aparelho' : '(não foi possível salvar: baixe agora)'}</h2>
         <pre class="evidencias" id="texto-evidencias">${esc(texto)}</pre>
         <div class="acoes">
           <button type="button" class="botao" id="baixar-evidencias">Baixar o registro (.txt)</button>
@@ -395,7 +392,7 @@ function telaSalvos() {
     if (!arquivo) return;
     const importados = importarJSON(await arquivo.text());
     importados.forEach((caso) => salvarCaso(caso));
-    toast(importados.length ? `${importados.length} caso(s) importado(s).` : 'Arquivo não reconhecido — nada importado.');
+    toast(importados.length ? `${importados.length} caso(s) importado(s).` : 'Arquivo não reconhecido, nada importado.');
     telaSalvos();
   });
 }
@@ -418,13 +415,12 @@ function telaFontes() {
       você já tinha salvo antes da mensagem. Nunca confirme no número que chamou.</li>
       <li><strong>OAB:</strong> confira nome e número no
       <a href="https://cna.oab.org.br/" target="_blank" rel="noopener noreferrer">Cadastro Nacional dos Advogados</a>
-      e compare o telefone do cadastro — golpista cita o número verdadeiro do advogado.</li>
+      e compare o telefone do cadastro, golpista cita o número verdadeiro do advogado.</li>
       <li><strong>Audiência só no canal oficial:</strong> a audiência de verdade está na intimação e
       no canal informado no processo. Link de “audiência” mandado por mensagem, pedindo Pix, senha
       ou biometria, é a variante alertada pela DPU em 11/12/2026.</li>
     </ol>
-    <p>E lembre: foto, logo, dados corretos do processo e até a voz igual não provam identidade —
-    foto e logo são públicos, dados vazam e voz é clonada com segundos de áudio.</p>
+    <p>E lembre: foto, logo, dados corretos do processo e até a voz igual não provam identidade, foto e logo são públicos, dados vazam e voz é clonada com segundos de áudio.</p>
     <div class="acoes"><a class="botao perigo" href="#verificar">Verificar uma mensagem</a></div>
     <p class="muted">${esc(AVISO_SIMULACAO)}</p>
   </section>`;
@@ -448,7 +444,7 @@ window.addEventListener('hashchange', navegar);
 
 const selo = document.getElementById('selo-rede');
 function atualizarSelo() {
-  selo.textContent = navigator.onLine ? 'Online — funciona offline também' : 'Offline — funcionando';
+  selo.textContent = navigator.onLine ? 'Online, funciona offline também' : 'Offline, funcionando';
 }
 window.addEventListener('online', atualizarSelo);
 window.addEventListener('offline', atualizarSelo);

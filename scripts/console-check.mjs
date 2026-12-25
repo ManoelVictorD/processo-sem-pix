@@ -97,7 +97,7 @@ try {
     // Fluxo principal: roteiro clássico (WhatsApp novo, diz ser o
     // advogado, Pix de custas, número diferente + urgência) ->
     // veredito "Golpe quase certo"; salvar; evidências; fontes.
-    await page.getByRole('link', { name: 'Recebi uma mensagem — verificar agora' }).click();
+    await page.getByRole('link', { name: 'Recebi uma mensagem, verificar agora' }).click();
     await page.getByLabel('WhatsApp de um número novo, que eu não conhecia').check();
     await page.getByLabel('Meu advogado / minha advogada').check();
     await page.getByRole('button', { name: 'Continuar' }).click();
@@ -108,7 +108,7 @@ try {
     await page.getByRole('button', { name: 'Continuar' }).click();
     await page.getByRole('button', { name: 'Ver o veredito' }).click();
     await page.waitForTimeout(500);
-    const veredito = await page.getByText('Golpe quase certo — não pague').count();
+    const veredito = await page.getByText('Golpe quase certo, não pague').count();
     const regra = await page.getByText('guia oficial do tribunal').count();
     if (veredito === 0 || regra === 0) {
       console.error('FALHOU: roteiro clássico não gerou o veredito de golpe quase certo.');

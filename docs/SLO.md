@@ -7,3 +7,13 @@
 - **Recuperação:** rollback pela release anterior (docs/ROLLBACK.md);
   dado local do usuário não é tocado pela recuperação.
 - **Revisão:** SLO e orçamento revistos a cada rotação de especialistas.
+
+## Alerta de queima multijanela, decisão de 2026-12-30
+
+Prática N/A neste repositório por superfície inexistente, com decisão e
+números em vez de alerta fingido. A verificação é PWA 100% local e offline, sem servidor do projeto: são 0 processos residentes e o veredito nasce no aparelho, mesmo sem rede. A página publicada é estática. Se um dia houver envio de evidência para servidor, o gatilho é orçamento de erro, alerta multijanela e revisão de privacidade antes de qualquer dado sair do aparelho. Quando o gatilho
+acontecer, o desenho é o do Google SRE Workbook, capítulo 5: queima
+acima do limiar na janela longa e na curta ao mesmo tempo, janela curta
+perto de um doze avos da longa, chamado imediato só para queima rápida
+e tarefa para queima lenta, com precisão, cobertura e tempos de
+detecção e rearme medidos.

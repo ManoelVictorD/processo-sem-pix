@@ -21,6 +21,12 @@ const MIME = {
 };
 
 const server = createServer(async (req, res) => {
+  // ESP-11 (WSTG-CONF-06): servidor de leitura só aceita GET e HEAD.
+  if (req.method !== 'GET' && req.method !== 'HEAD') {
+    res.writeHead(405, { 'content-type': 'text/plain', allow: 'GET, HEAD' });
+    res.end('method not allowed');
+    return;
+  }
   try {
     const url = new URL(req.url ?? '/', 'http://127.0.0.1');
     let path = decodeURIComponent(url.pathname);
@@ -41,7 +47,7 @@ const server = createServer(async (req, res) => {
       throw error;
     }
     res.writeHead(200, { 'content-type': MIME[extname(file)] ?? 'application/octet-stream' });
-    res.end(body);
+    res.end(req.method === 'HEAD' ? undefined : body);
   } catch {
     res.writeHead(500, { 'content-type': 'text/plain' });
     res.end('error');

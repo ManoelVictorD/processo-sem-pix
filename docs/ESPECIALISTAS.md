@@ -102,3 +102,29 @@ Reprovado e corrigido na mesma passada (frente RUNBOOK-A, 2026-12-23 16:30 -03):
 ## ESP-01 Produto: passada de 27/12/2026
 
 Veredito ESP-01: PASSA nesta passada, amarrado ao HEAD base `d12ce0999925` relido no remoto antes da edição e ao commit filho direto desta passada, que contém este registro; o HEAD final publicado e o CI são conferidos no relatório do grupo H da passada de 27/12/2026 às 06:15. Aplicado em `docs/PRODUTO.md`, preservando tudo o que existia, as oito práticas: feature toggles com ciclo de vida, árvore de oportunidade e solução com North Star sem telemetria afirmada, Kano com 10 itens, 2 por classe nas classes obrigatória, desempenho, atrativa, indiferente e reversa, CD3 com 5 candidatos ordenados pela razão com valores estimados próprios do repo, pré-mortem com 5 causas com mitigação e dono, mapeamento de suposições em desejabilidade, viabilidade e factibilidade com teste mais barato, mapa de impacto de Gojko Adzic com ator, impacto, entregável e suposição, e teste de porta falsa com hipótese, limiar prévio, registro do resultado e retirada do artefato. Nenhum número, usuário, métrica ou amostra inventado; hipótese registrada como hipótese. Vereditos existentes das demais disciplinas preservados sem alteração.
+
+## Passada de 2026-12-30, práticas novas ESP-08 a ESP-14 (A196)
+
+Base relida no remoto antes da edição: `646d322057e565e6db4fd971977becdce204735c`. Produto em questão:
+verificação guiada contra o golpe do falso advogado e da falsa audiência. Vereditos desta passada, só destas sete práticas:
+
+| Prática | Veredito |
+| --- | --- |
+| ESP-08 | N/A |
+| ESP-09 | N/A |
+| ESP-10 | N/A |
+| ESP-11 | PASSA |
+| ESP-12 | PASSA |
+| ESP-13 | PASSA |
+| ESP-14 | PASSA |
+
+O veredito contra o falso advogado combina canal do contato, quem diz ser, pedido feito e conferência da OAB, e é exatamente essa interação que o teste de pares exercita: canal, identidade alegada, pedido e estado da OAB variam juntos e o oráculo exige nível sempre dentro da escala, regra dura de pedido de Pix, senha ou código nunca rebaixada por sinal tranquilizador e razão escrita para cada regra disparada. Par inviável declarado: audiência oficial marcada como sim com canal de mensagem comum não é gerado como caso de aceite, porque o roteiro trata esse estado como contradição a explicar, não como caminho normal. O servidor estático local de conferência aceitava qualquer método e entregava o arquivo; a correção recusa fora de GET e HEAD com 405 e o teste prova com requisição real, o que importa num projeto cuja evidência exportada pode conter dado sensível da vítima. Não há binário macOS, dispositivo nem serviço residente, o aplicativo é local e offline por desenho. O sigilo após o término cobre a evidência exportada para banco e boletim, cópia em outro aparelho e quem ajudou a pessoa a conferir, no PRIVACY.md.
+
+A análise de causa raiz ficou operacional no SECURITY.md, com registro
+semeado pela correção confirmada de 2026-12-25 e processo de padrão,
+busca de semelhante da mesma classe e atualização do processo. O teste
+novo desta passada roda na suíte do repositório e mede a cobertura de
+pares em vez de apenas afirmar que ela existe. Fonte das práticas:
+baseline A196, com Apple Developer Documentation, NCSC, Google SRE
+Workbook capítulo 5, OWASP WSTG-CONF-06, NIST SP 800-218 prática RV.3,
+LGPD artigo 47 e NIST SP 800-142.

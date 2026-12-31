@@ -128,3 +128,29 @@ pares em vez de apenas afirmar que ela existe. Fonte das práticas:
 baseline A196, com Apple Developer Documentation, NCSC, Google SRE
 Workbook capítulo 5, OWASP WSTG-CONF-06, NIST SP 800-218 prática RV.3,
 LGPD artigo 47 e NIST SP 800-142.
+
+## ESP-15 a ESP-21 (2026-12-31)
+
+Quem chega aqui recebeu a mensagem do falso advogado e está com medo
+de perder o processo. A aba do navegador não pode entregar o que a
+pessoa verificou, nem uma falha pode sumir e deixar o veredito pela
+metade. Foi esse o crivo das sete práticas hoje.
+
+- ESP-15, N/A: nenhuma imagem de conteúdo na interface; raster só em
+  ícone do manifesto, captura de vitrine e baseline visual, buscados
+  em `index.html`, `src/` e `public/`.
+- ESP-16, PASSA: início, verificar, veredito, evidências, salvos e
+  fontes ganharam título próprio por rota em `src/main.js`, sem número
+  de processo nem nome de pessoa.
+- ESP-17, PASSA: o conferidor de links justifica no lugar o arquivo
+  ilegível que fica fora do índice de âncoras; nenhuma captura vazia
+  restou na varredura de `src/` e `scripts/`.
+- ESP-18, PASSA: `.env.example` criado com as variáveis do QA visual
+  sem valor real e `.gitignore` fechado para `.env` e variantes com
+  exceção do exemplo.
+- ESP-19, PASSA: dependency review só em pull request, SHA completo e
+  `fail-on-severity: high` no `ci.yml`.
+- ESP-20, PASSA: `docs/SLO.md` chama pessoa com veredito invertido no
+  ar ou página fora do ar em onda do golpe, sempre com ação possível.
+- ESP-21, N/A: o veredito nasce de regras sobre sinais da mensagem,
+  sem modelo treinado nem inferência em `src/`.

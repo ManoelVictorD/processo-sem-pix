@@ -17,3 +17,14 @@ acima do limiar na janela longa e na curta ao mesmo tempo, janela curta
 perto de um doze avos da longa, chamado imediato só para queima rápida
 e tarefa para queima lenta, com precisão, cobertura e tempos de
 detecção e rearme medidos.
+
+## Quando chamar uma pessoa (ESP-20, 2026-12-31)
+
+Este conferidor chama uma pessoa em duas situações: a página no ar
+dizendo que Pix para liberar processo pode ser legítimo, ou a página
+fora do ar justamente quando uma onda do golpe estiver circulando e a
+consulta for o escudo de quem recebeu a mensagem. Nos dois casos há
+ação imediata, corrigir ou republicar. Veredito salvo que sumiu do
+aparelho, fonte oficial que mudou de endereço e tela apertada no
+celular entram na fila normal, porque o risco de alguém pagar por
+engano não aumenta enquanto esperam.

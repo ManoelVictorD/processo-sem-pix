@@ -430,6 +430,16 @@ function telaFontes() {
 
 function navegar() {
   const rota = location.hash.replace('#', '') || '/';
+  // ESP-16 (WCAG 2.4.2): titulo proprio por tela, sem dado de processo
+  // nem de pessoa; a aba nunca entrega o que foi verificado.
+  document.title = {
+    '/': 'Processo Sem Pix: confira antes de pagar',
+    verificar: 'Verificar uma mensagem | Processo Sem Pix',
+    veredito: 'Veredito da conferência | Processo Sem Pix',
+    evidencias: 'Evidências e sinais do golpe | Processo Sem Pix',
+    salvos: 'Verificações salvas | Processo Sem Pix',
+    fontes: 'Fontes oficiais | Processo Sem Pix',
+  }[rota] ?? 'Processo Sem Pix: confira antes de pagar';
   if (rota === '/') telaInicio();
   else if (rota === 'verificar') telaVerificar();
   else if (rota === 'veredito') telaVeredito();
